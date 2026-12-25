@@ -8,7 +8,7 @@
 <meta property="og:title" content="Edvard Sohlberg">
 <meta property="og:description" content="Product and AI projects. Stanford, class of 2028.">
 <meta name="theme-color" content="#ffc72c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc72c'/%3E%3Cpath d='M7 12v8M13 6v20M19 10v12M25 13v6' stroke='%23141414' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc72c'/%3E%3Cpath d='M6 9h20M6 16h20M6 23h20' stroke='%23141414' stroke-width='5' stroke-dasharray='5 2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
@@ -23,8 +23,10 @@ section { min-height: 118vh; padding: 12vh 5vw; display: flex; flex-direction: c
 section > * { max-width: min(40vw, 560px); }
 h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 h1 { max-width: none; font-size: 11vw; line-height: .95; margin-left: -.05em; white-space: nowrap; }
-h2 { font-size: clamp(36px, 4.3vw, 64px); line-height: 1; }
-p { margin: 0 0 16px; }
+h2 { font-size: clamp(34px, 3.7vw, 58px); line-height: 1.02; }
+p, ul { margin: 0 0 16px; }
+ul { padding-left: 1.1em; }
+li { margin-bottom: 10px; }
 a { color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { text-decoration-thickness: 4px; }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
@@ -33,7 +35,7 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
 #top { min-height: 100vh; justify-content: flex-start; padding-top: 7vh; }
-#top p { max-width: 640px; margin-top: 3.5vh; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; }
+#top p { max-width: 920px; margin-top: 3.5vh; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; }
 #top .links { margin: 0; }
 #contact { min-height: 100vh; justify-content: flex-start; padding-top: 14vh; }
 #contact > * { max-width: 760px; }
@@ -56,53 +58,66 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 <canvas aria-hidden="true"></canvas>
 
 <main>
-<section id="top" data-ground="#ffc72c" data-scene="wave">
+<section id="top" data-ground="#ffc72c" data-scene="order">
 <h1>Edvard Sohlberg</h1>
-<p>I figure out what a product needs, then I help build it. I'm a junior at Stanford in Symbolic Systems, focused on human-centered AI. I graduate in June 2028 and I'm looking for an internship for summer 2027.</p>
+<p>I'm a junior at Stanford studying Symbolic Systems with a focus on human-centered AI. My experience is in product management, software engineering and research, most recently as a Product Manager and Engineering Intern at Acelab. I graduate in June 2028 and am looking for an internship for summer 2027.</p>
 <div class="links"><a href="mailto:edvardls@stanford.edu">Email</a> <a href="https://github.com/edvardsohlberg">GitHub</a> <a href="https://www.linkedin.com/in/edvard-sohlberg/">LinkedIn</a></div>
 </section>
 
-<section data-ground="#8dc3f2" data-scene="speech">
-<h2>Teaching a computer to hear who's talking</h2>
-<p class="where">Stanford Social Interaction Lab, summer 2025</p>
-<p>Children are hard to transcribe. They talk over adults, and most speech models learned mainly from grown-ups. I built a Python pipeline that works out who is speaking and writes down what each person said, ready for the lab's linguistic analysis.</p>
-<p>I picked the model by testing it. I compared a general Whisper model with two tuned on children's speech, judging each on word error rate and on how it handled the lab's own recordings. Word error rate came down 20%.</p>
-<p>I also reversed the order of the steps. Cutting the audio by speaker first left clips too short for Whisper to read, so the pipeline now transcribes the whole recording and matches speakers to it afterward.</p>
-<p><a href="https://github.com/edvardsohlberg/diarization-transcription">Read the code</a></p>
-<p class="note">I made up the conversation in the picture. The real recordings are private.</p>
-</section>
-
 <section data-ground="#ff7d57" data-scene="files">
-<h2>Moving a startup's file storage</h2>
-<p class="where">Acelab, New York, June to August 2026</p>
-<p>I was the product manager on the move. I ran discovery, wrote the specs and acceptance criteria, and assigned the work to a small group of engineers. I also checked which parts of the product needed resized images. Few of them did, and that cut a large piece of the job.</p>
-<p>Alongside it I ran the intake process that turned customer requests into work for three product and engineering teams.</p>
-<p>While I was still interviewing there, I built a sprint-planning tool. The team started using it.</p>
+<h2>Product management at Acelab</h2>
+<p class="where">Product Manager and Engineering Intern, New York, June to August 2026</p>
+<ul>
+<li>Managed the migration of the company's file storage to a new provider: ran discovery, wrote the specifications and acceptance criteria, and assigned the work to a group of engineers.</li>
+<li>Audited where the product used resized images, which substantially reduced the scope of the migration.</li>
+<li>Ran the intake process for customer requests, setting triage, priorities and backlog policy across three teams.</li>
+<li>Built a sprint-planning tool during the interview process that the team adopted.</li>
+</ul>
 </section>
 
 <section data-ground="#f7b2cb" data-scene="events">
-<h2>Giving an events team its first numbers</h2>
-<p class="where">AGI House Labs, January to June 2026</p>
-<p>The team ran events for 100 to 200 people and had no way to see how they went. I designed and built the dashboard they used to follow attendance and engagement.</p>
-<p>I also built their fellowship application in React, TypeScript and Firebase. It gave them organized applications and submission tracking for the first time.</p>
+<h2>Engineering and operations at AGI House Labs</h2>
+<p class="where">Operations and Engineering Intern, Hillsborough, California, January to June 2026</p>
+<ul>
+<li>Designed and built the internal dashboard that gave the operations team its first data on attendance and engagement. It was used across more than five events of 100 to 200 people.</li>
+<li>Built the fellowship application in React, TypeScript and Firebase, which gave the team structured applications and submission tracking for the first time.</li>
+</ul>
 </section>
 
 <section data-ground="#a3ded9" data-scene="choices">
-<h2>How people choose</h2>
-<p class="where">Stanford GSB AIM-Lab, January to June 2026</p>
-<p>I designed and ran studies with more than 200 participants to learn how people weigh their options. I also built Python pipelines that collect and classify Reddit posts about the decisions people make.</p>
-<p class="note">Point at a group, or tap one, and people will change their minds.</p>
+<h2>User research at Stanford GSB</h2>
+<p class="where">Undergraduate Research Assistant, AIM-Lab, January to June 2026</p>
+<ul>
+<li>Designed and ran studies with more than 200 participants on how people evaluate options and make decisions.</li>
+<li>Built Python pipelines that collect Reddit posts and classify them with GPT models to analyze how people decide.</li>
+</ul>
+<p class="note">The picture is interactive. Point at a group or tap it to draw people toward it.</p>
+</section>
+
+<section data-ground="#8dc3f2" data-scene="speech">
+<h2>Speech transcription at Stanford</h2>
+<p class="where">Research Intern, Stanford Social Interaction Lab, June to September 2025</p>
+<ul>
+<li>Built a Python pipeline that identifies who is speaking in a recording and transcribes each speaker, for the lab's research on children's language.</li>
+<li>Selected Whisper models fine-tuned on children's speech based on word error rate. In <a href="https://arxiv.org/abs/2309.07927">published tests</a>, the stronger model's error rate was 20% lower than standard Whisper's on spontaneous children's speech from a dataset it was not trained on.</li>
+<li>Redesigned the pipeline to transcribe the full recording before assigning speakers, because short clips were coming back empty.</li>
+</ul>
+<p><a href="https://github.com/edvardsohlberg/diarization-transcription">Code on GitHub</a></p>
+<p class="note">The conversation in the picture is an invented example.</p>
 </section>
 
 <section data-ground="#79c47f" data-scene="wedding">
-<h2>Running a season of weddings at 18</h2>
-<p class="where">Blenheim Hill Farm, Jefferson, New York, 2023 and 2024</p>
-<p>I started as a server. When the lead manager left unexpectedly, I took over a team of 30 for a full season of more than 30 weddings, and I built the schedules that kept them staffed.</p>
+<h2>Event operations at Blenheim Hill Farm</h2>
+<p class="where">Server, Assistant Manager and Acting Lead Manager, Jefferson, New York, 2023 and 2024</p>
+<ul>
+<li>Led a 30-person team through a full season of more than 30 weddings at age 18, after the lead manager left.</li>
+<li>Built the scheduling system that assigned staff across weddings and concurrent events.</li>
+</ul>
 </section>
 
-<section id="contact" data-ground="#ffc72c" data-scene="wave">
+<section id="contact" data-ground="#ffc72c" data-scene="order">
 <h2><a href="mailto:edvardls@stanford.edu">edvardls@stanford.edu</a></h2>
-<p>Away from work I'm a concert pianist, I produce electronic music, and I look after livestock on a working farm.</p>
+<p>Outside of work, I'm a concert pianist and electronic music producer, and I care for livestock on a working farm.</p>
 <div class="links"><a href="https://github.com/edvardsohlberg">GitHub</a> <a href="https://www.linkedin.com/in/edvard-sohlberg/">LinkedIn</a></div>
 </section>
 </main>
@@ -121,7 +136,6 @@ const clamp = v => Math.min(1, Math.max(0, v));
 const lerp = (a, b, p) => a + (b - a) * p;
 const ease = p => p * p * (3 - 2 * p);
 const random = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-const loudness = (u, t) => .12 + .88 * Math.abs(Math.sin(u * 41 + t * 1.3) * Math.sin(u * 17 - t * .9) * .7 + Math.sin(u * 97 + t * 2.1) * .3);
 
 function label(text, x, y, size, align = "left") {
   ctx.font = `600 ${size}px "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif`;
@@ -138,26 +152,32 @@ const options = [[.32, .36], [.76, .28], [.62, .78]];
 const picked = [0, 0, 0];
 
 const scenes = {
-  // A recording being played. It swells under the pointer.
-  wave: {
+  // A mess settles into a grid, left side last. It tidies up under the pointer.
+  order: {
     mark(i, t, b) {
-      const u = i / (N - 1), x = b.x + u * b.w, near = Math.exp(-(((pointer.x - x) / 110) ** 2));
-      const swell = Math.sin(Math.PI * u) ** .5 * (.35 + .65 * Math.abs(Math.sin(u * 7 + t * .35)));
-      return [x, b.y + b.h / 2, b.w / N * .56, Math.max(4, b.h * Math.min(1, loudness(u, t) * swell + near * .4)), u > (t / 30 + .3) % 1 ? 1 : 0, 1];
+      const rows = b.w > 2.5 * b.h ? 6 : 12, cols = N / rows, c = Math.min(b.w / cols, b.h / rows);
+      const col = Math.floor(i / rows), x = b.x + b.w / 2 + (col - (cols - 1) / 2) * c, y = b.y + b.h / 2 + (i % rows - (rows - 1) / 2) * c;
+      const near = Math.exp(-((Math.hypot(pointer.x - x, pointer.y - y) / 130) ** 2));
+      const mess = clamp(2 - ease(clamp(t / 4)) - col / cols / .7) * (1 - near);
+      const angle = random(i) * 6.28 + t * (random(i + 500) - .5), far = c * (.6 + 2.6 * random(i + 200)) * mess;
+      const size = c * .74 * lerp(1, .4 + random(i + 80), mess);
+      return [Math.max(c, x + Math.cos(angle) * far), y + Math.sin(angle) * far * .7, size, size, mess < .06 ? 1 : 0, lerp(.3, 1, mess)];
     },
   },
-  // A mixed recording separates into child (light) and adult (dark) as it plays.
+  // One mixed line of talk separates into child (light) and adult (dark) as the bar passes.
   speech: {
     heard: t => clamp((t % 10) / 7.5),
+    cell: b => Math.min(b.w / 5 * .86 / 8, b.h * .3 / 6),
     mark(i, t, b) {
-      const u = i / N, child = Math.floor(u * 5) % 2 === 0, done = u < this.heard(t);
-      const tall = loudness(u, 0) * Math.sin(Math.PI * (u * 5 % 1)) ** .5;
-      return [b.x + u * b.w, b.y + b.h * (!done ? .5 : child ? .16 : .84), b.w / N * .62, Math.max(2, b.h * .28 * tall), done && child ? 1 : 0, 1];
+      const c = this.cell(b), phrase = Math.floor(i / 48), child = phrase % 2 === 0;
+      const x = b.x + (phrase + .5) / 5 * b.w + (Math.floor(i % 48 / 6) - 3.5) * c, done = x < b.x + this.heard(t) * b.w;
+      return [x, b.y + b.h * (!done ? .5 : child ? .2 : .8) + (i % 6 - 2.5) * c, c * .78, c * .78, done && child ? 1 : 0, 1];
     },
     draw(t, b) {
-      const size = Math.min(21, b.w / 25), p = this.heard(t);
+      const size = Math.min(21, b.w / 25), p = this.heard(t), edge = this.cell(b) * 3;
       phrases.forEach((lines, i) => {
-        if (p > (i + .55) / 5) lines.forEach((line, j) => label(line, b.x + (i + .5) / 5 * b.w, b.y + b.h * (i % 2 ? .57 : .37) + j * size * 1.15, size, "center"));
+        const top = i % 2 ? b.h * .8 - edge - size * 1.75 : b.h * .2 + edge + size * 1.35;
+        if (p > (i + .55) / 5) lines.forEach((line, j) => label(line, b.x + (i + .5) / 5 * b.w, b.y + top + j * size * 1.15, size, "center"));
       });
       ctx.fillRect(b.x + p * b.w, b.y, 2, b.h);
     },
@@ -231,7 +251,7 @@ function frame(now) {
   const scene = scenes[section.dataset.scene], t = still ? 8.5 : (now - entered) / 1000, dt = (now - last) / 1000;
   last = now;
   const b = !wide ? { x: 20, y: 36, w: W - 40, h: H - 60 }
-    : scene === scenes.wave ? { x: W * .05, y: H * .64, w: W * .9, h: H * .31 }
+    : scene === scenes.order ? { x: W * .05, y: H * .64, w: W * .9, h: H * .31 }
     : { x: W * .52, y: H * .15, w: W * .43, h: H * .7 };
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
