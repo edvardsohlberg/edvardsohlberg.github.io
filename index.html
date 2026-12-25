@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edvard Sohlberg</title>
+<meta name="description" content="Edvard Sohlberg studies Symbolic Systems at Stanford. Projects in speech transcription, product and user research.">
+<style>
+body { max-width: 780px; margin: 0 auto 60px; padding: 0 20px; font: 18px/1.5 "Gill Sans", "Gill Sans Nova", Calibri, "Trebuchet MS", sans-serif; color: #1a1a1a; background: #fff; }
+h1 { font-size: 42px; line-height: 1.1; margin: 0 0 16px; }
+h2 { font-size: 28px; margin: 48px 0 0; }
+h3 { font-size: 20px; margin: 28px 0 0; }
+p { margin: 0 0 14px; }
+a { color: #1a5fb4; }
+.intro { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 44px; }
+.intro div { flex: 1 1 400px; }
+.when { color: #595959; margin: 0 0 6px; }
+figure { margin: 18px 0; }
+figure svg { display: block; width: 100%; height: auto; font-size: 15px; }
+figcaption { font-size: 16px; color: #595959; margin-top: 6px; }
+
+#piano { overflow: hidden; }
+#keys { position: relative; display: flex; height: 130px; touch-action: pan-y; }
+#keys button { box-sizing: border-box; padding: 0; border: 1px solid #1a1a1a; border-top: 0; background: #fff; border-radius: 0 0 4px 4px; cursor: pointer; }
+#keys .white { flex: 1; margin-left: -1px; }
+#keys .black { position: absolute; top: 0; width: 2.8%; height: 62%; transform: translateX(-50%); background: #1a1a1a; }
+#keys button.down { background: #f2b632; }
+#keys button:focus-visible { outline: 3px solid #1a5fb4; outline-offset: -4px; }
+@media (max-width: 600px) { #keys { width: 300%; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+
+<div id="piano" role="group" aria-label="A piano you can play"></div>
+
+<div class="intro">
+<div>
+<h1>Edvard Sohlberg</h1>
+<p>I'm a junior at Stanford studying Symbolic Systems, with a focus on human-centered AI. I graduate in June 2028, and I'm looking for an internship for summer 2027.</p>
+<p>Last summer I was a product manager and engineering intern at Acelab, an AI startup in New York. Before that I built internal tools at AGI House Labs and worked on speech transcription at the Stanford Social Interaction Lab.</p>
+<p>I'm a concert pianist and I produce electronic music. The keys at the top of this page work.</p>
+<p><a href="mailto:edvardls@stanford.edu">Email</a>, <a href="https://github.com/edvardsohlberg">GitHub</a>, <a href="https://www.linkedin.com/in/edvard-sohlberg/">LinkedIn</a></p>
+</div>
+</div>
+
+<h2>Projects</h2>
+
+<h3><a href="https://github.com/edvardsohlberg/diarization-transcription">Transcribing child speech</a></h3>
+<p class="when">Stanford Social Interaction Lab, summer 2025</p>
+<p>A Python pipeline that works out who is speaking in a recording and transcribes each person. It runs three Whisper models side by side, two of them tuned on children's speech, and writes files that open in ELAN for linguistic analysis.</p>
+<figure>
+<svg viewBox="0 0 740 170" role="img" aria-label="Two rows show when a child and an adult are speaking. A third row shows five pieces of transcribed text, each colored to match the speaker it overlaps most.">
+<g fill="#1a1a1a"><text x="0" y="28">Child</text><text x="0" y="68">Adult</text><text x="0" y="137">Text</text></g>
+<g fill="#f2b632"><rect x="70" y="10" width="136" height="28"/><rect x="322" y="10" width="146" height="28"/><rect x="606" y="10" width="124" height="28"/></g>
+<g fill="#8fc1ee"><rect x="196" y="50" width="134" height="28"/><rect x="474" y="50" width="142" height="28"/></g>
+<g stroke="#fff" stroke-width="3"><rect x="70" y="112" width="130" height="40" fill="#f2b632"/><rect x="200" y="112" width="128" height="40" fill="#8fc1ee"/><rect x="328" y="112" width="144" height="40" fill="#f2b632"/><rect x="472" y="112" width="138" height="40" fill="#8fc1ee"/><rect x="610" y="112" width="120" height="40" fill="#f2b632"/></g>
+<g fill="#1a1a1a" text-anchor="middle"><text x="135" y="137">look, a doggy</text><text x="264" y="137">where is he?</text><text x="400" y="137">over by the tree</text><text x="541" y="137">oh, I see him</text><text x="670" y="137">he's big</text></g>
+</svg>
+<figcaption>Each piece of text goes to whoever was talking for most of it. I made up this example, since the real recordings are private.</figcaption>
+</figure>
+<p>My first version split the audio by speaker and then transcribed each clip. Many clips were under half a second, too short for Whisper, and they came back empty. Transcribing the whole recording first and matching speakers to it afterward fixed that.</p>
+
+<h3>File storage migration</h3>
+<p class="when">Acelab, June to August 2026</p>
+<p>I was the product manager on a project to move the company's file storage. I ran discovery, wrote the specs and assigned the work to a small group of engineers. I also checked which parts of the product needed resized images. Most didn't, so there was much less to prepare.</p>
+
+<h3>Fellowship applications and event analytics</h3>
+<p class="when">AGI House Labs, January to June 2026</p>
+<p>I built the application form and submission tracking for a fellowship in React, TypeScript and Firebase. I also built the dashboard the team used to see attendance and engagement across events of 100 to 200 people.</p>
+
+<h3>How people choose between options</h3>
+<p class="when">Stanford GSB AIM-Lab, January to June 2026</p>
+<p>I designed and ran user studies with more than 200 participants, and built Python pipelines to classify and analyze Reddit data on how people make decisions.</p>
+
+<h2>Before that</h2>
+<p style="margin-top: 12px">I spent two seasons at Blenheim Hill Farm, a wedding venue in Jefferson, New York. I started as a server. When the lead manager left unexpectedly, I ran the 30-person team for a season of more than 30 weddings. I was 18.</p>
+
+<script>
+// Fills `box` with playable keys from MIDI note `low` up to `high`. Start and end on white keys.
+function drawPiano(box, low, high) {
+  const names = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"];
+  const isBlack = note => names[note % 12].includes("sharp");
+  const row = document.createElement("div");
+  row.id = "keys";
+  let audio;
+
+  function play(key, note) {
+    audio ??= new AudioContext();
+    const now = audio.currentTime, volume = audio.createGain();
+    volume.gain.setValueAtTime(0.2, now);
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+    volume.connect(audio.destination);
+    for (const [multiple, loudness] of [[1, 1], [2, 0.35], [3, 0.12]]) {
+      const tone = audio.createOscillator(), level = audio.createGain();
+      tone.frequency.value = 440 * 2 ** ((note - 69) / 12) * multiple;
+      level.gain.value = loudness;
+      tone.connect(level).connect(volume);
+      tone.start(now);
+      tone.stop(now + 1.8);
+    }
+    key.classList.add("down");
+    setTimeout(() => key.classList.remove("down"), 180);
+  }
+
+  const whites = Array.from({ length: high - low + 1 }, (_, i) => low + i).filter(n => !isBlack(n)).length;
+  let whitesSoFar = 0;
+  for (let note = low; note <= high; note++) {
+    const key = document.createElement("button");
+    key.className = isBlack(note) ? "black" : "white";
+    key.ariaLabel = names[note % 12] + " " + (Math.floor(note / 12) - 1);
+    key.tabIndex = note === low ? 0 : -1;
+    if (isBlack(note)) key.style.left = 100 * whitesSoFar / whites + "%";
+    else whitesSoFar++;
+    key.onpointerdown = () => play(key, note);
+    key.onpointerenter = e => { if (e.buttons) play(key, note); };
+    // A click with no pointer behind it came from the keyboard or a screen reader.
+    key.onclick = e => { if (e.detail === 0) play(key, note); };
+    row.append(key);
+  }
+  row.onkeydown = e => {
+    const next = { ArrowRight: "nextElementSibling", ArrowLeft: "previousElementSibling" }[e.key];
+    if (next && e.target[next]) { e.target[next].focus(); e.target[next].click(); }
+  };
+  box.append(row);
+}
+drawPiano(document.getElementById("piano"), 48, 83);
+</script>
+
+</body>
+</html>
