@@ -4,126 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edvard Sohlberg</title>
-<meta name="description" content="Edvard Sohlberg studies Symbolic Systems at Stanford. Projects in speech transcription, product and user research.">
+<meta name="description" content="Edvard Sohlberg studies Symbolic Systems at Stanford and works on product and AI. Looking for a summer 2027 internship.">
+<meta property="og:title" content="Edvard Sohlberg">
+<meta property="og:description" content="Product and AI projects. Stanford, class of 2028.">
+<meta name="theme-color" content="#ffc72c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc72c'/%3E%3Cpath d='M7 12v8M13 6v20M19 10v12M25 13v6' stroke='%23141414' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
 <style>
-body { max-width: 780px; margin: 0 auto 60px; padding: 0 20px; font: 18px/1.5 "Gill Sans", "Gill Sans Nova", Calibri, "Trebuchet MS", sans-serif; color: #1a1a1a; background: #fff; }
-h1 { font-size: 42px; line-height: 1.1; margin: 0 0 16px; }
-h2 { font-size: 28px; margin: 48px 0 0; }
-h3 { font-size: 20px; margin: 28px 0 0; }
-p { margin: 0 0 14px; }
-a { color: #1a5fb4; }
-.intro { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 44px; }
-.intro div { flex: 1 1 400px; }
-.when { color: #595959; margin: 0 0 6px; }
-figure { margin: 18px 0; }
-figure svg { display: block; width: 100%; height: auto; font-size: 15px; }
-figcaption { font-size: 16px; color: #595959; margin-top: 6px; }
+* { box-sizing: border-box; }
+html { --ground: #ffc72c; --ink: #141414; }
+body { margin: 0; color: var(--ink); font: 400 19px/1.5 "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+body, canvas { background: var(--ground); transition: background-color .7s; }
+canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; }
+main { position: relative; }
+section { min-height: 118vh; padding: 12vh 5vw; display: flex; flex-direction: column; justify-content: center; }
+section > * { max-width: min(40vw, 560px); }
+h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+h1 { max-width: none; font-size: 11vw; line-height: .95; margin-left: -.05em; white-space: nowrap; }
+h2 { font-size: clamp(36px, 4.3vw, 64px); line-height: 1; }
+p { margin: 0 0 16px; }
+a { color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 4px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.where { margin: 14px 0 22px; font-weight: 600; }
+.note { font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
-#piano { overflow: hidden; }
-#keys { position: relative; display: flex; height: 130px; touch-action: pan-y; }
-#keys button { box-sizing: border-box; padding: 0; border: 1px solid #1a1a1a; border-top: 0; background: #fff; border-radius: 0 0 4px 4px; cursor: pointer; }
-#keys .white { flex: 1; margin-left: -1px; }
-#keys .black { position: absolute; top: 0; width: 2.8%; height: 62%; transform: translateX(-50%); background: #1a1a1a; }
-#keys button.down { background: #f2b632; }
-#keys button:focus-visible { outline: 3px solid #1a5fb4; outline-offset: -4px; }
-@media (max-width: 600px) { #keys { width: 300%; } h1 { font-size: 36px; } }
+#top { min-height: 100vh; justify-content: flex-start; padding-top: 7vh; }
+#top p { max-width: 640px; margin-top: 3.5vh; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; }
+#top .links { margin: 0; }
+#contact { min-height: 100vh; justify-content: flex-start; padding-top: 14vh; }
+#contact > * { max-width: 760px; }
+#contact h2 { max-width: none; font-size: clamp(27px, 7.2vw, 112px); margin-bottom: 4vh; }
+
+@media (max-width: 820px) {
+  body { font-size: 18px; }
+  canvas { height: 40vh; height: 40svh; margin: 0; z-index: 1; }
+  html { scroll-padding-top: 42svh; }
+  section { min-height: 78vh; padding: 8vh 20px; justify-content: flex-start; }
+  #top, #contact { min-height: 60svh; padding: 12px 20px 8vh; }
+  section > * { max-width: 560px; }
+  h1 { font-size: 21vw; line-height: .9; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { body, canvas { transition: none; } }
 </style>
 </head>
 <body>
 
-<div id="piano" role="group" aria-label="A piano you can play"></div>
+<canvas aria-hidden="true"></canvas>
 
-<div class="intro">
-<div>
+<main>
+<section id="top" data-ground="#ffc72c" data-scene="wave">
 <h1>Edvard Sohlberg</h1>
-<p>I'm a junior at Stanford studying Symbolic Systems, with a focus on human-centered AI. I graduate in June 2028, and I'm looking for an internship for summer 2027.</p>
-<p>Last summer I was a product manager and engineering intern at Acelab, an AI startup in New York. Before that I built internal tools at AGI House Labs and worked on speech transcription at the Stanford Social Interaction Lab.</p>
-<p>I'm a concert pianist and I produce electronic music. The keys at the top of this page work.</p>
-<p><a href="mailto:edvardls@stanford.edu">Email</a>, <a href="https://github.com/edvardsohlberg">GitHub</a>, <a href="https://www.linkedin.com/in/edvard-sohlberg/">LinkedIn</a></p>
-</div>
-</div>
+<p>I figure out what a product needs, then I help build it. I'm a junior at Stanford in Symbolic Systems, focused on human-centered AI. I graduate in June 2028 and I'm looking for an internship for summer 2027.</p>
+<div class="links"><a href="mailto:edvardls@stanford.edu">Email</a> <a href="https://github.com/edvardsohlberg">GitHub</a> <a href="https://www.linkedin.com/in/edvard-sohlberg/">LinkedIn</a></div>
+</section>
 
-<h2>Projects</h2>
+<section data-ground="#8dc3f2" data-scene="speech">
+<h2>Teaching a computer to hear who's talking</h2>
+<p class="where">Stanford Social Interaction Lab, summer 2025</p>
+<p>Children are hard to transcribe. They talk over adults, and most speech models learned mainly from grown-ups. I built a Python pipeline that works out who is speaking and writes down what each person said, ready for the lab's linguistic analysis.</p>
+<p>I picked the model by testing it. I compared a general Whisper model with two tuned on children's speech, judging each on word error rate and on how it handled the lab's own recordings. Word error rate came down 20%.</p>
+<p>I also reversed the order of the steps. Cutting the audio by speaker first left clips too short for Whisper to read, so the pipeline now transcribes the whole recording and matches speakers to it afterward.</p>
+<p><a href="https://github.com/edvardsohlberg/diarization-transcription">Read the code</a></p>
+<p class="note">I made up the conversation in the picture. The real recordings are private.</p>
+</section>
 
-<h3><a href="https://github.com/edvardsohlberg/diarization-transcription">Transcribing child speech</a></h3>
-<p class="when">Stanford Social Interaction Lab, summer 2025</p>
-<p>A Python pipeline that works out who is speaking in a recording and transcribes each person. It runs three Whisper models side by side, two of them tuned on children's speech, and writes files that open in ELAN for linguistic analysis.</p>
-<figure>
-<svg viewBox="0 0 740 170" role="img" aria-label="Two rows show when a child and an adult are speaking. A third row shows five pieces of transcribed text, each colored to match the speaker it overlaps most.">
-<g fill="#1a1a1a"><text x="0" y="28">Child</text><text x="0" y="68">Adult</text><text x="0" y="137">Text</text></g>
-<g fill="#f2b632"><rect x="70" y="10" width="136" height="28"/><rect x="322" y="10" width="146" height="28"/><rect x="606" y="10" width="124" height="28"/></g>
-<g fill="#8fc1ee"><rect x="196" y="50" width="134" height="28"/><rect x="474" y="50" width="142" height="28"/></g>
-<g stroke="#fff" stroke-width="3"><rect x="70" y="112" width="130" height="40" fill="#f2b632"/><rect x="200" y="112" width="128" height="40" fill="#8fc1ee"/><rect x="328" y="112" width="144" height="40" fill="#f2b632"/><rect x="472" y="112" width="138" height="40" fill="#8fc1ee"/><rect x="610" y="112" width="120" height="40" fill="#f2b632"/></g>
-<g fill="#1a1a1a" text-anchor="middle"><text x="135" y="137">look, a doggy</text><text x="264" y="137">where is he?</text><text x="400" y="137">over by the tree</text><text x="541" y="137">oh, I see him</text><text x="670" y="137">he's big</text></g>
-</svg>
-<figcaption>Each piece of text goes to whoever was talking for most of it. I made up this example, since the real recordings are private.</figcaption>
-</figure>
-<p>My first version split the audio by speaker and then transcribed each clip. Many clips were under half a second, too short for Whisper, and they came back empty. Transcribing the whole recording first and matching speakers to it afterward fixed that.</p>
+<section data-ground="#ff7d57" data-scene="files">
+<h2>Moving a startup's file storage</h2>
+<p class="where">Acelab, New York, June to August 2026</p>
+<p>I was the product manager on the move. I ran discovery, wrote the specs and acceptance criteria, and assigned the work to a small group of engineers. I also checked which parts of the product needed resized images. Few of them did, and that cut a large piece of the job.</p>
+<p>Alongside it I ran the intake process that turned customer requests into work for three product and engineering teams.</p>
+<p>While I was still interviewing there, I built a sprint-planning tool. The team started using it.</p>
+</section>
 
-<h3>File storage migration</h3>
-<p class="when">Acelab, June to August 2026</p>
-<p>I was the product manager on a project to move the company's file storage. I ran discovery, wrote the specs and assigned the work to a small group of engineers. I also checked which parts of the product needed resized images. Most didn't, so there was much less to prepare.</p>
+<section data-ground="#f7b2cb" data-scene="events">
+<h2>Giving an events team its first numbers</h2>
+<p class="where">AGI House Labs, January to June 2026</p>
+<p>The team ran events for 100 to 200 people and had no way to see how they went. I designed and built the dashboard they used to follow attendance and engagement.</p>
+<p>I also built their fellowship application in React, TypeScript and Firebase. It gave them organized applications and submission tracking for the first time.</p>
+</section>
 
-<h3>Fellowship applications and event analytics</h3>
-<p class="when">AGI House Labs, January to June 2026</p>
-<p>I built the application form and submission tracking for a fellowship in React, TypeScript and Firebase. I also built the dashboard the team used to see attendance and engagement across events of 100 to 200 people.</p>
+<section data-ground="#a3ded9" data-scene="choices">
+<h2>How people choose</h2>
+<p class="where">Stanford GSB AIM-Lab, January to June 2026</p>
+<p>I designed and ran studies with more than 200 participants to learn how people weigh their options. I also built Python pipelines that collect and classify Reddit posts about the decisions people make.</p>
+<p class="note">Point at a group, or tap one, and people will change their minds.</p>
+</section>
 
-<h3>How people choose between options</h3>
-<p class="when">Stanford GSB AIM-Lab, January to June 2026</p>
-<p>I designed and ran user studies with more than 200 participants, and built Python pipelines to classify and analyze Reddit data on how people make decisions.</p>
+<section data-ground="#79c47f" data-scene="wedding">
+<h2>Running a season of weddings at 18</h2>
+<p class="where">Blenheim Hill Farm, Jefferson, New York, 2023 and 2024</p>
+<p>I started as a server. When the lead manager left unexpectedly, I took over a team of 30 for a full season of more than 30 weddings, and I built the schedules that kept them staffed.</p>
+</section>
 
-<h2>Before that</h2>
-<p style="margin-top: 12px">I spent two seasons at Blenheim Hill Farm, a wedding venue in Jefferson, New York. I started as a server. When the lead manager left unexpectedly, I ran the 30-person team for a season of more than 30 weddings. I was 18.</p>
+<section id="contact" data-ground="#ffc72c" data-scene="wave">
+<h2><a href="mailto:edvardls@stanford.edu">edvardls@stanford.edu</a></h2>
+<p>Away from work I'm a concert pianist, I produce electronic music, and I look after livestock on a working farm.</p>
+<div class="links"><a href="https://github.com/edvardsohlberg">GitHub</a> <a href="https://www.linkedin.com/in/edvard-sohlberg/">LinkedIn</a></div>
+</section>
+</main>
 
 <script>
-// Fills `box` with playable keys from MIDI note `low` up to `high`. Start and end on white keys.
-function drawPiano(box, low, high) {
-  const names = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"];
-  const isBlack = note => names[note % 12].includes("sharp");
-  const row = document.createElement("div");
-  row.id = "keys";
-  let audio;
+{
+// The same 240 marks draw every picture. A scene's `mark` says where mark i belongs at t seconds
+// into that scene, as [x, y, width, height, lightness 0-1, roundness 0-1], and the marks glide there.
+const N = 240;
+const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
+const sections = [...document.querySelectorAll("section")];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pointer = { x: -999, y: -999 };
 
-  function play(key, note) {
-    audio ??= new AudioContext();
-    const now = audio.currentTime, volume = audio.createGain();
-    volume.gain.setValueAtTime(0.2, now);
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-    volume.connect(audio.destination);
-    for (const [multiple, loudness] of [[1, 1], [2, 0.35], [3, 0.12]]) {
-      const tone = audio.createOscillator(), level = audio.createGain();
-      tone.frequency.value = 440 * 2 ** ((note - 69) / 12) * multiple;
-      level.gain.value = loudness;
-      tone.connect(level).connect(volume);
-      tone.start(now);
-      tone.stop(now + 1.8);
-    }
-    key.classList.add("down");
-    setTimeout(() => key.classList.remove("down"), 180);
-  }
+const clamp = v => Math.min(1, Math.max(0, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = p => p * p * (3 - 2 * p);
+const random = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const loudness = (u, t) => .12 + .88 * Math.abs(Math.sin(u * 41 + t * 1.3) * Math.sin(u * 17 - t * .9) * .7 + Math.sin(u * 97 + t * 2.1) * .3);
 
-  const whites = Array.from({ length: high - low + 1 }, (_, i) => low + i).filter(n => !isBlack(n)).length;
-  let whitesSoFar = 0;
-  for (let note = low; note <= high; note++) {
-    const key = document.createElement("button");
-    key.className = isBlack(note) ? "black" : "white";
-    key.ariaLabel = names[note % 12] + " " + (Math.floor(note / 12) - 1);
-    key.tabIndex = note === low ? 0 : -1;
-    if (isBlack(note)) key.style.left = 100 * whitesSoFar / whites + "%";
-    else whitesSoFar++;
-    key.onpointerdown = () => play(key, note);
-    key.onpointerenter = e => { if (e.buttons) play(key, note); };
-    // A click with no pointer behind it came from the keyboard or a screen reader.
-    key.onclick = e => { if (e.detail === 0) play(key, note); };
-    row.append(key);
-  }
-  row.onkeydown = e => {
-    const next = { ArrowRight: "nextElementSibling", ArrowLeft: "previousElementSibling" }[e.key];
-    if (next && e.target[next]) { e.target[next].focus(); e.target[next].click(); }
-  };
-  box.append(row);
+function label(text, x, y, size, align = "left") {
+  ctx.font = `600 ${size}px "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif`;
+  ctx.textAlign = align;
+  ctx.fillStyle = "#141414";
+  ctx.fillText(text, x, y);
 }
-drawPiano(document.getElementById("piano"), 48, 83);
+
+const phrases = [["look,", "a doggy"], ["where", "is he?"], ["over by", "the tree"], ["oh, I", "see him"], ["he's", "big"]];
+const crowds = [28, 36, 31, 44, 47, 54];
+const seat = crowds.flatMap((size, event) => Array.from({ length: size }, (_, place) => ({ event, place })));
+const tables = [5, 6, 5, 5].flatMap((count, row) => Array.from({ length: count }, (_, i) => [i - (count - 1) / 2, row + .5]));
+const options = [[.32, .36], [.76, .28], [.62, .78]];
+const picked = [0, 0, 0];
+
+const scenes = {
+  // A recording being played. It swells under the pointer.
+  wave: {
+    mark(i, t, b) {
+      const u = i / (N - 1), x = b.x + u * b.w, near = Math.exp(-(((pointer.x - x) / 110) ** 2));
+      const swell = Math.sin(Math.PI * u) ** .5 * (.35 + .65 * Math.abs(Math.sin(u * 7 + t * .35)));
+      return [x, b.y + b.h / 2, b.w / N * .56, Math.max(4, b.h * Math.min(1, loudness(u, t) * swell + near * .4)), u > (t / 30 + .3) % 1 ? 1 : 0, 1];
+    },
+  },
+  // A mixed recording separates into child (light) and adult (dark) as it plays.
+  speech: {
+    heard: t => clamp((t % 10) / 7.5),
+    mark(i, t, b) {
+      const u = i / N, child = Math.floor(u * 5) % 2 === 0, done = u < this.heard(t);
+      const tall = loudness(u, 0) * Math.sin(Math.PI * (u * 5 % 1)) ** .5;
+      return [b.x + u * b.w, b.y + b.h * (!done ? .5 : child ? .16 : .84), b.w / N * .62, Math.max(2, b.h * .28 * tall), done && child ? 1 : 0, 1];
+    },
+    draw(t, b) {
+      const size = Math.min(21, b.w / 25), p = this.heard(t);
+      phrases.forEach((lines, i) => {
+        if (p > (i + .55) / 5) lines.forEach((line, j) => label(line, b.x + (i + .5) / 5 * b.w, b.y + b.h * (i % 2 ? .57 : .37) + j * size * 1.15, size, "center"));
+      });
+      ctx.fillRect(b.x + p * b.w, b.y, 2, b.h);
+    },
+  },
+  // Files leave the old storage for the new one. The light ones need resizing.
+  files: {
+    cell: b => Math.min(b.w * .4 / 12, b.h / 21),
+    mark(i, t, b) {
+      const c = this.cell(b), col = i % 12, row = Math.floor(i / 12), clock = t % 11;
+      const p = ease(clamp((clock - .8 - i / N * 6) / 1.1)), size = clock > 9.6 ? 0 : c * .72;
+      const from = b.x + (col + .5) * c, to = b.x + b.w - (11.5 - col) * c;
+      return [clock > 10.4 ? from : lerp(from, to, p), b.y + b.h / 2 + (row - 9) * c - Math.sin(Math.PI * p) * b.h * .13, size, size, random(i) < .07 ? 1 : 0, .3];
+    },
+    draw(t, b) {
+      const c = this.cell(b), y = b.y + b.h / 2 - 10.2 * c, size = Math.max(14, c);
+      label("Old storage", b.x, y, size);
+      label("New storage", b.x + b.w - 12 * c, y, size);
+    },
+  },
+  // People arrive at one event after another and stack into a chart.
+  events: {
+    mark(i, t, b) {
+      const { event, place } = seat[i], c = Math.min(b.w / 23, b.h / 18.5), clock = t % 11;
+      const here = clock > .3 + event + place * .018 && clock < 9.8 + event * .08;
+      const x = b.x + b.w / 2 + ((event - 2.5) * 4 + place % 3 - 1) * c;
+      return [x, here ? b.y + b.h - (Math.floor(place / 3) + .5) * c : clock < 9 ? -40 : canvas.clientHeight + 40, c * .8, c * .8, event === 5 ? 1 : 0, 1];
+    },
+  },
+  // Everyone keeps choosing between three options. The light ones are on the way to a new pick.
+  choices: {
+    mark(i, t, b, m) {
+      if (i === 0) picked.fill(0);
+      const s = Math.min(b.w, b.h) * .021, spot = options.map(([x, y]) => [b.x + x * b.w, b.y + y * b.h]);
+      const pull = spot.findIndex(([x, y]) => Math.hypot(pointer.x - x, pointer.y - y) < s * 12);
+      const share = pull < 0 ? [.5, .3, .2] : options.map((_, k) => k === pull ? .76 : .12);
+      const roll = random(i * 7 + Math.floor(t / 9 + random(i)) * 13);
+      const k = roll < share[0] ? 0 : roll < share[0] + share[1] ? 1 : 2, rank = picked[k]++;
+      const x = spot[k][0] + s * Math.sqrt(rank + .5) * Math.cos(rank * 2.39996), y = spot[k][1] + s * Math.sqrt(rank + .5) * Math.sin(rank * 2.39996);
+      return [x, y, s * 1.3, s * 1.3, Math.hypot(m[0] - x, m[1] - y) > s * 4 ? 1 : 0, 1];
+    },
+  },
+  // 210 guests at 21 tables, and a staff of 30 (light) moving between them.
+  wedding: {
+    mark(i, t, b) {
+      const dx = b.w / 6, dy = b.h / 4, r = Math.min(dx, dy) * .33, staff = i >= 210;
+      const [col, row] = tables[staff ? Math.floor(random(i + 57 * Math.floor(t / 3 + random(i))) * 21) : i % 21];
+      const angle = staff ? random(i * 3) * 6.28 : Math.floor(i / 21) * .6283 + Math.sin(t * .5 + i % 21) * .12, out = staff ? r * 1.45 : r;
+      return [b.x + b.w / 2 + col * dx + Math.cos(angle) * out, b.y + row * dy + Math.sin(angle) * out, r * .42, r * .42, staff ? 1 : 0, 1];
+    },
+  },
+};
+
+const marks = Array.from({ length: N }, () => null);
+const pace = marks.map((_, i) => 3.5 + random(i + 900) * 5);
+let current, entered = 0, last = 0;
+
+function frame(now) {
+  const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+  }
+  const wide = innerWidth > 820;
+  const section = sections.findLast(s => s.getBoundingClientRect().top < innerHeight * (wide ? .55 : .72)) || sections[0];
+  if (section !== current) {
+    current = section;
+    entered = now;
+    document.documentElement.style.setProperty("--ground", section.dataset.ground);
+    document.querySelector("meta[name=theme-color]").content = section.dataset.ground;
+  }
+  const scene = scenes[section.dataset.scene], t = still ? 8.5 : (now - entered) / 1000, dt = (now - last) / 1000;
+  last = now;
+  const b = !wide ? { x: 20, y: 36, w: W - 40, h: H - 60 }
+    : scene === scenes.wave ? { x: W * .05, y: H * .64, w: W * .9, h: H * .31 }
+    : { x: W * .52, y: H * .15, w: W * .43, h: H * .7 };
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  marks.forEach((m, i) => {
+    const goal = scene.mark(i, t, b, m || [0, 0]);
+    const step = still || !m ? 1 : 1 - Math.exp(-dt * pace[i]);
+    m = marks[i] = goal.map((g, j) => m ? lerp(m[j], g, step) : g);
+    const [x, y, w, h, light, round] = m, tone = Math.round(lerp(20, 255, light));
+    ctx.fillStyle = `rgb(${tone} ${tone} ${tone})`;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, Math.min(w, h) / 2 * round);
+    ctx.fill();
+  });
+  if (scene.draw && t > .6) scene.draw(t, b);
+  if (!still) requestAnimationFrame(frame);
+}
+
+for (const type of ["pointermove", "pointerdown"]) addEventListener(type, e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+document.documentElement.addEventListener("pointerleave", () => { pointer.x = pointer.y = -999; });
+if (still) for (const type of ["scroll", "resize", "pointermove"]) addEventListener(type, () => frame(0));
+frame(performance.now());
+}
 </script>
 
 </body>
